@@ -16,7 +16,7 @@ export const BACKUP_TABLES: DatabaseBackupTable[] = listBackupTables();
 /** Tables a database may lack (a migration not applied yet, or an app that is off): back up and restore without them. */
 const owned = appOwnedTables();
 const LATER_MIGRATION_TABLES: DatabaseBackupTable[] = BACKUP_TABLES.filter((table) => isLaterTable(table, owned));
-const REQUIRED_BACKUP_TABLES: DatabaseBackupTable[] = ["users", "domains", "mailboxes", "mailbox_access", "contacts", "folders", "mailbox_promotion_settings", "mailbox_sender_preferences", "api_keys", "messages", "message_attachments", "outbound_jobs", "routing_rules", "webhooks", "webhook_deliveries", "sessions", "audit_logs", "backup_settings", "backups", "app_settings", "license_settings"];
+const REQUIRED_BACKUP_TABLES: DatabaseBackupTable[] = ["users", "domains", "mailboxes", "mailbox_access", "contacts", "folders", "mailbox_promotion_settings", "mailbox_sender_preferences", "api_keys", "messages", "message_attachments", "outbound_jobs", "routing_rules", "webhooks", "webhook_deliveries", "sessions", "audit_logs", "backup_settings", "backups", "app_settings"];
 /**
  * Insert batches: one `db.batch` is one D1 query and one transaction, so rows go in as large batches, bounded by
  * statements (D1 runs a batch well inside its 30 s cap at this size) and by the bytes of the values, so a mailbox of

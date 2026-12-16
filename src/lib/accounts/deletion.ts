@@ -5,7 +5,6 @@ import { EXTERNAL_ZONE_ID } from "@/lib/domains/external";
 import { canManageUsers, isPrimaryAdmin } from "@/lib/auth/admin";
 import type { SessionUser } from "@/lib/auth/types";
 import { emitAccountEvent } from "@/lib/apps/registers";
-import { getAccountSeatError } from "@/lib/licenses/seats";
 import { avatarKeyFor } from "@/app/api/profile/avatar/utils";
 import { getAccountPurgeCutoff } from "./deletion-utils";
 import type { DeleteAccountsInput, DeleteAccountsResult } from "./deletion-types";
@@ -67,8 +66,6 @@ export async function restoreAccount(env: CloudflareEnv, actor: SessionUser, id:
 	if (!target) return { ok: false, status: 404, error: "Account not found" };
 	if (!target.deletedAt) return { ok: false, status: 409, error: "Account is not deleted" };
 	if (!isPrimaryAdmin(actor) && target.role === "admin") return { ok: false, status: 403, error: "Only the primary admin can manage admin accounts" };
-	const seatError = await getAccountSeatError(env);
-	if (seatError) return { ok: false, status: 403, error: seatError };
 	await db.update(users).set({ deletedAt: null, disabled: false }).where(eq(users.id, id));
 	return { ok: true, deleted: 0 };
 }

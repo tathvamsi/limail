@@ -330,6 +330,13 @@
       "when": 1796004401183,
       "tag": "0046_send_as",
       "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1796004402183,
+      "tag": "0047_remove_licensing",
+      "breakpoints": true
     }
   ]
 }

@@ -1,2 +1,3 @@
-// Written by scripts/generate-sdk-host.mjs from host-surface.json. Do not edit.
-export * from "@/components/license-indicator";
+export function LicenseIndicator() {
+	return null;
+}

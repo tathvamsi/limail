@@ -726,6 +726,12 @@
         "ALTER TABLE \"app_settings\" ADD COLUMN \"send_as_enabled\" boolean NOT NULL DEFAULT false;",
         "ALTER TABLE \"domains\" ADD COLUMN \"send_as\" boolean NOT NULL DEFAULT false;"
       ]
+    },
+    {
+      "name": "0047_remove_licensing.sql",
+      "statements": [
+        "DROP TABLE IF EXISTS \"license_settings\";"
+      ]
     }
   ]
 }

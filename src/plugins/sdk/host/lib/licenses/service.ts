@@ -1,2 +1,10 @@
-// Written by scripts/generate-sdk-host.mjs from host-surface.json. Do not edit.
-export * from "@/lib/licenses/service";
+export async function getLicenseEntitlements() {
+	return {
+		plan: "team" as const,
+		canCustomizeBranding: true,
+		canManageAccounts: true,
+		canShareMailboxes: true,
+		accountSeatLimit: null,
+		canForwardEmail: true,
+	};
+}

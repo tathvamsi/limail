@@ -1152,6 +1152,12 @@
         "ALTER TABLE `app_settings` ADD `send_as_enabled` integer NOT NULL DEFAULT 0;",
         "ALTER TABLE `domains` ADD `send_as` integer NOT NULL DEFAULT 0;"
       ]
+    },
+    {
+      "name": "0123_remove_licensing.sql",
+      "statements": [
+        "DROP TABLE IF EXISTS `license_settings`;"
+      ]
     }
   ]
 }
